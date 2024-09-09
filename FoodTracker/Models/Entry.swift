@@ -8,7 +8,7 @@
 import Foundation
 
 struct Entry: Identifiable {
-    var id: String
+    var id = UUID()
     var title: String
     var date: Date
     var calories: Int

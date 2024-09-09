@@ -9,38 +9,31 @@ import SwiftUI
 
 struct EntryListView: View {
     
-    var entries: [Entry] = [
-        .init(title: "Reispfanne", date: Date(), calories: 100),
-        .init(title: "Bircher-Müsli", date: Date(), calories: 100),
-        .init(title: "Porrrige", date: Date(), calories: 100),
-        .init(title: "Gemüsepfanne", date: Date(), calories: 100)]
+   @State var entries: [Entry] = [
+        .init(title: "Reispfanne", date: Date(), calories: 620),
+        .init(title: "Porrrige", date: Date(), calories: 250),
+        .init(title: "Bircher-Müsli", date: Date(), calories: 510),
+        .init(title: "Gemüsepfanne", date: Date(), calories: 400)]
     
     var body: some View {
         
-        List(entries) { entry in
-            HStack{
-                VStack(alignment: .leading){
-                    Text(entry.title)
-                        .font(.subheadline)
-                        .fontWeight(.semibold)
-                    Text(entry.date, style: .date)
-                        .font(.caption2)
+        List{
+            Section("Today") {
+                ForEach(entries) { entry in
+                    MealListItemView(meal: entry)
+                    .swipeActions{
+                        Button(role: .destructive, action: {entries.removeAll(where: {$0.id == entry.id})}, label: {Text("Entfernen...")
+                        }
+                        )
+                    }
                 }
-                    Spacer()
-                    Text("\(entry.calories) cal")
-                    .font(.subheadline)
-                    .foregroundColor(.red)
             }
-            .padding(.horizontal, 10)
-            .padding(.vertical,3)
-            .background(Color(.systemMint))
-            .cornerRadius(7)
-            .shadow(radius: 10)
-
+            
         }
     }
 }
-
 #Preview {
     EntryListView()
 }
+
+

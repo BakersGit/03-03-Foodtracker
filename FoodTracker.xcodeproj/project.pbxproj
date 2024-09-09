@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		5DB6E1EE2C8F0A5600AB6F7F /* Entry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DB6E1ED2C8F0A5600AB6F7F /* Entry.swift */; };
 		5DB6E1F12C8F0B1F00AB6F7F /* EntryListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DB6E1F02C8F0B1F00AB6F7F /* EntryListView.swift */; };
+		5DB6E1F32C8F2AF600AB6F7F /* MealListItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DB6E1F22C8F2AF600AB6F7F /* MealListItemView.swift */; };
 		CE75F2092C8B1460001AD0A3 /* FoodTrackerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE75F2082C8B1460001AD0A3 /* FoodTrackerApp.swift */; };
 		CE75F20B2C8B1460001AD0A3 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE75F20A2C8B1460001AD0A3 /* ContentView.swift */; };
 		CE75F20D2C8B1462001AD0A3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CE75F20C2C8B1462001AD0A3 /* Assets.xcassets */; };
@@ -18,6 +19,7 @@
 /* Begin PBXFileReference section */
 		5DB6E1ED2C8F0A5600AB6F7F /* Entry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Entry.swift; sourceTree = "<group>"; };
 		5DB6E1F02C8F0B1F00AB6F7F /* EntryListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntryListView.swift; sourceTree = "<group>"; };
+		5DB6E1F22C8F2AF600AB6F7F /* MealListItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealListItemView.swift; sourceTree = "<group>"; };
 		CE75F2052C8B1460001AD0A3 /* FoodTracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FoodTracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		CE75F2082C8B1460001AD0A3 /* FoodTrackerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodTrackerApp.swift; sourceTree = "<group>"; };
 		CE75F20A2C8B1460001AD0A3 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -48,6 +50,7 @@
 			isa = PBXGroup;
 			children = (
 				5DB6E1F02C8F0B1F00AB6F7F /* EntryListView.swift */,
+				5DB6E1F22C8F2AF600AB6F7F /* MealListItemView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -160,6 +163,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				5DB6E1EE2C8F0A5600AB6F7F /* Entry.swift in Sources */,
+				5DB6E1F32C8F2AF600AB6F7F /* MealListItemView.swift in Sources */,
 				CE75F20B2C8B1460001AD0A3 /* ContentView.swift in Sources */,
 				CE75F2092C8B1460001AD0A3 /* FoodTrackerApp.swift in Sources */,
 				5DB6E1F12C8F0B1F00AB6F7F /* EntryListView.swift in Sources */,

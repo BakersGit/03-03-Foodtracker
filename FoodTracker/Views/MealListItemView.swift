@@ -1,0 +1,38 @@
+//
+//  MealListItemView.swift
+//  FoodTracker
+//
+//  Created by Kai Becker on 09.09.24.
+//
+
+import SwiftUI
+
+struct MealListItemView: View {
+    
+    let meal: Entry
+    
+    var body: some View {
+        HStack{
+            VStack(alignment: .leading){
+                Text(meal.title)
+                    .font(.subheadline)
+                    .fontWeight(.semibold)
+                Text(meal.date, style: .date)
+                    .font(.caption2)
+            }
+            Spacer()
+            Text("\(meal.calories) cal")
+                .font(.subheadline)
+                .foregroundColor(meal.calories >= 500 ? .red : .black)
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical,3)
+        .background(Color(.systemMint).opacity(0.3))
+        .cornerRadius(7)
+        .shadow(radius: 10)    }
+}
+/*
+#Preview {
+    MealListItemView()
+}
+*/

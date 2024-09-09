@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		5DB6E1EE2C8F0A5600AB6F7F /* Entry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DB6E1ED2C8F0A5600AB6F7F /* Entry.swift */; };
 		CE75F2092C8B1460001AD0A3 /* FoodTrackerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE75F2082C8B1460001AD0A3 /* FoodTrackerApp.swift */; };
 		CE75F20B2C8B1460001AD0A3 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE75F20A2C8B1460001AD0A3 /* ContentView.swift */; };
 		CE75F20D2C8B1462001AD0A3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CE75F20C2C8B1462001AD0A3 /* Assets.xcassets */; };
@@ -14,6 +15,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		5DB6E1ED2C8F0A5600AB6F7F /* Entry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Entry.swift; sourceTree = "<group>"; };
 		CE75F2052C8B1460001AD0A3 /* FoodTracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FoodTracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		CE75F2082C8B1460001AD0A3 /* FoodTrackerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodTrackerApp.swift; sourceTree = "<group>"; };
 		CE75F20A2C8B1460001AD0A3 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -32,6 +34,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		5DB6E1EA2C8F0A1700AB6F7F /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				5DB6E1ED2C8F0A5600AB6F7F /* Entry.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
 		CE75F1FC2C8B1460001AD0A3 = {
 			isa = PBXGroup;
 			children = (
@@ -52,6 +62,7 @@
 			isa = PBXGroup;
 			children = (
 				CE75F2082C8B1460001AD0A3 /* FoodTrackerApp.swift */,
+				5DB6E1EA2C8F0A1700AB6F7F /* Models */,
 				CE75F20A2C8B1460001AD0A3 /* ContentView.swift */,
 				CE75F20C2C8B1462001AD0A3 /* Assets.xcassets */,
 				CE75F20E2C8B1462001AD0A3 /* Preview Content */,
@@ -137,6 +148,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5DB6E1EE2C8F0A5600AB6F7F /* Entry.swift in Sources */,
 				CE75F20B2C8B1460001AD0A3 /* ContentView.swift in Sources */,
 				CE75F2092C8B1460001AD0A3 /* FoodTrackerApp.swift in Sources */,
 			);

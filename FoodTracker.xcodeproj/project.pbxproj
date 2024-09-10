@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		5D987B782C905E1800412DF9 /* AddSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D987B772C905E1800412DF9 /* AddSheetView.swift */; };
 		5DB6E1EE2C8F0A5600AB6F7F /* Entry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DB6E1ED2C8F0A5600AB6F7F /* Entry.swift */; };
 		5DB6E1F12C8F0B1F00AB6F7F /* EntryListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DB6E1F02C8F0B1F00AB6F7F /* EntryListView.swift */; };
 		5DB6E1F32C8F2AF600AB6F7F /* MealListItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DB6E1F22C8F2AF600AB6F7F /* MealListItemView.swift */; };
@@ -17,6 +18,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		5D987B772C905E1800412DF9 /* AddSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddSheetView.swift; sourceTree = "<group>"; };
 		5DB6E1ED2C8F0A5600AB6F7F /* Entry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Entry.swift; sourceTree = "<group>"; };
 		5DB6E1F02C8F0B1F00AB6F7F /* EntryListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntryListView.swift; sourceTree = "<group>"; };
 		5DB6E1F22C8F2AF600AB6F7F /* MealListItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealListItemView.swift; sourceTree = "<group>"; };
@@ -51,6 +53,7 @@
 			children = (
 				5DB6E1F02C8F0B1F00AB6F7F /* EntryListView.swift */,
 				5DB6E1F22C8F2AF600AB6F7F /* MealListItemView.swift */,
+				5D987B772C905E1800412DF9 /* AddSheetView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -162,6 +165,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5D987B782C905E1800412DF9 /* AddSheetView.swift in Sources */,
 				5DB6E1EE2C8F0A5600AB6F7F /* Entry.swift in Sources */,
 				5DB6E1F32C8F2AF600AB6F7F /* MealListItemView.swift in Sources */,
 				CE75F20B2C8B1460001AD0A3 /* ContentView.swift in Sources */,

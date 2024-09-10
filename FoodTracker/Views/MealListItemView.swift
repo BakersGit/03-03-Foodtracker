@@ -29,7 +29,8 @@ struct MealListItemView: View {
         .padding(.vertical,3)
         .background(Color(.systemMint).opacity(0.3))
         .cornerRadius(7)
-        .shadow(radius: 10)    }
+        .shadow(radius: 10)
+    }
 }
 /*
 #Preview {

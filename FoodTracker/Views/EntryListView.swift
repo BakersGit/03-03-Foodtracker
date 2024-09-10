@@ -9,11 +9,14 @@ import SwiftUI
 
 struct EntryListView: View {
     
+   @State private var alert = false
    @State var entries: [Entry] = [
         .init(title: "Reispfanne", date: Date(), calories: 620),
         .init(title: "Porrrige", date: Date(), calories: 250),
-        .init(title: "Bircher-Müsli", date: Date(), calories: 510),
-        .init(title: "Gemüsepfanne", date: Date(), calories: 400)]
+        .init(title: "Bircher-Müsli", date: Date(), calories: 410),
+        .init(title: "Lachs-Nudeln", date: Date(), calories: 710),
+        .init(title: "Sandwich", date: Date(), calories: 310),
+        .init(title: "Gemüsepfanne", date: Date(), calories: 300)]
     
     var body: some View {
         
@@ -21,19 +24,39 @@ struct EntryListView: View {
             Section("Today") {
                 ForEach(entries) { entry in
                     MealListItemView(meal: entry)
-                    .swipeActions{
-                        Button(role: .destructive, action: {entries.removeAll(where: {$0.id == entry.id})}, label: {Text("Entfernen...")
+// Swipe - Entfernen
+                        .swipeActions{
+                            Button(role: .destructive, action: {entries.removeAll(where: {$0.id == entry.id})}, label: {Text("Entfernen")})
                         }
-                        )
-                    }
                 }
             }
             
+// Button - Alle Entfernen
+            
+            Button(action: {alert = true})
+            {Label("Einträge Entfernen", systemImage: "trash.slash.fill")
+                    .foregroundColor(.white)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical,3)
+                    .frame(maxWidth: .infinity)
+                    .background(Color(.systemRed).opacity(0.8))
+                    .cornerRadius(7)
+                    .shadow(radius: 10)
+                
+// Alert - Alle Entfernen
+                
+                    .alert("Alle Einträge Entfernen", isPresented: $alert) {
+                        Button("Abbrechen", role: .cancel) {}
+                        Button("Entfernen", role: .destructive)
+                        {entries.removeAll()}
+                    } message: {
+                        Text("Sind Sie sich sicher?")
+                    }
+
+            }
         }
     }
 }
 #Preview {
     EntryListView()
 }
-
-

@@ -12,4 +12,5 @@ struct Entry: Identifiable {
     var title: String
     var date: Date
     var calories: Int
+    var picture: String
 }

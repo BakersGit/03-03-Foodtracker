@@ -1,0 +1,21 @@
+{
+  "images" : [
+    {
+      "filename" : "bircher-muesli-bjpg,id=eefb5a46,b=lecker,w=1200,ca=9.20,9.89,95.60,96.52,rm=sk.jpeg",
+      "idiom" : "universal",
+      "scale" : "1x"
+    },
+    {
+      "idiom" : "universal",
+      "scale" : "2x"
+    },
+    {
+      "idiom" : "universal",
+      "scale" : "3x"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

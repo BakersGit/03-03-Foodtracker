@@ -9,14 +9,11 @@ import SwiftUI
 
 struct AddSheetView: View {
     
-    @State private var addSheet = false
     @State private var calroriesInput = ""
     @State private var nameInput = ""
-    
-    @State var entries: [Entry] = [
-        .init(title: "Reispfanne", date: Date(), calories: 620),
-        .init(title: "Gemüsepfanne", date: Date(), calories: 300)]
-    
+    @Binding var entries: [Entry]
+    @Binding var addSheet: Bool
+
     var body: some View {
         
         
@@ -28,7 +25,7 @@ struct AddSheetView: View {
             }
             Section{
                 Button("Hinzufügen"){
-                    entries.append(Entry(title: nameInput, date: Date(), calories: Int(calroriesInput)!))
+                    entries.append(Entry(title: nameInput, date: Date(), calories: Int(calroriesInput) ?? 0, picture: ""))
                     calroriesInput = ""
                     nameInput = ""
                     addSheet = false
@@ -39,5 +36,6 @@ struct AddSheetView: View {
 }
 
 #Preview {
-    AddSheetView()
+    AddSheetView(entries: .constant([]), addSheet: .constant(false))
 }
+

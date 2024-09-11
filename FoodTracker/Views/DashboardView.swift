@@ -6,12 +6,7 @@ struct DashboardView: View {
     @State private var mealsTotal: Int = 5
     
     var body: some View {
-        ZStack{
-            Image("Background1")
-                .resizable()
-                .scaledToFill()
-                .clipped()
-                .ignoresSafeArea()
+
             VStack(spacing: 20) {
                 Text("Dashoboard")
                     .font(.title2)
@@ -55,21 +50,21 @@ struct DashboardView: View {
                 .cornerRadius(30)
                 .shadow(radius: 10)
                 
-                Text("Durchschnittlich pro Mahlzeit")
+                Text("Durchschnitt pro Mahlzeit")
                     .font(.title3)
                     .fontWeight(.bold)
                     .padding()
                 HStack{
                     Text("\(caloriesTotal/mealsTotal) kcal")
                         .foregroundColor(caloriesTotal >= 330 ? .red : .green)
-                        .font(.system(size: 26, weight: .semibold, design: .monospaced))
+                        .font(.system(size: 22, weight: .semibold, design: .monospaced))
                     Image(systemName: "bolt")
                         .resizable()
                         .frame(width: 20, height: 20)
                         .foregroundColor(.yellow)
                 }
             }
-        }
+        
                 .padding(10)
                 .shadow(radius: 5)
             }

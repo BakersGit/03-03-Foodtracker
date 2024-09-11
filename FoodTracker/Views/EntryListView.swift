@@ -22,7 +22,6 @@ struct EntryListView: View {
         .init(title: "Gemüsepfanne", date: Date(), calories: 300, picture: "gemüsepfanne")]
     
     var body: some View {
-        
         List{
             Section("Heute") {
                 ForEach(entries) { entry in
@@ -31,7 +30,7 @@ struct EntryListView: View {
                         selection = entry
                     })
                     {MealListItemView(meal: entry)}
-                    
+                        .buttonStyle(PlainButtonStyle())
 // Swipe - Entfernen
                 .swipeActions{
                     Button(role: .destructive, action: {entries.removeAll(where: {$0.id == entry.id})}, label: {Text("Entfernen")})
@@ -41,7 +40,7 @@ struct EntryListView: View {
 // Button - Hinzufügen
             Button(action: {addSheet = true}) {
                     Label("Hinzufügen", systemImage: "text.badge.plus")}
-
+            
 // Add - Sheet
             .sheet(isPresented: $addSheet) {
                 AddSheetView(entries: $entries, addSheet: $addSheet)
@@ -50,6 +49,8 @@ struct EntryListView: View {
             Button(action: { alert = true }) {
                             Label("Alle Einträge Entfernen", systemImage: "trash.fill")
                         }
+            .buttonStyle(PlainButtonStyle())
+            .foregroundColor(.red)
 // Alert - Alle Entfernen
             .alert("Alle Einträge Entfernen", isPresented: $alert) {
                 Button("Abbrechen", role: .cancel) {}

@@ -27,13 +27,12 @@ struct MealListItemView: View {
         }
         .padding(.horizontal, 10)
         .padding(.vertical,3)
-        .background(Color(.systemMint).opacity(0.3))
         .cornerRadius(7)
         .shadow(radius: 10)
     }
 }
-/*
+
 #Preview {
-    MealListItemView()
+    MealListItemView(meal: Entry(title: "asdff", date: Date(), calories: 123, picture: ""))
 }
-*/
+

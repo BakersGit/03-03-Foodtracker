@@ -11,6 +11,11 @@ struct DashboardView: View {
                 Text("Dashoboard")
                     .font(.title2)
                     .fontWeight(.semibold)
+                Image("foodPlaceholder")
+                    . resizable()
+                    .frame(width: 360,height: 220)
+                    .cornerRadius(20)
+
                 HStack {
                     VStack(alignment: .leading, spacing: 5) {
                         Text("Mahlzeiten Gesamt")
@@ -66,6 +71,7 @@ struct DashboardView: View {
                 
             }
             .background(.gray)
+            .cornerRadius(30)
 
                 .padding(10)
                 .shadow(radius: 5)

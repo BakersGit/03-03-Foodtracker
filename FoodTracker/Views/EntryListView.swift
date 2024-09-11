@@ -18,6 +18,9 @@ struct EntryListView: View {
     var body: some View {
         NavigationStack{
             List{
+                Image("foodPlaceholder")
+                    . resizable()
+                    .frame(width: 320,height: 120)
                 Section("Heute") {
                     ForEach(entries) { entry in
                         NavigationLink(destination: DetailSheetView(entry: entry)) {

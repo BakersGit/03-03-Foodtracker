@@ -1,9 +1,3 @@
-//
-//  EntryListView.swift
-//  FoodTracker
-//
-//  Created by Kai Becker on 09.09.24.
-//
 
 import SwiftUI
 
@@ -22,55 +16,57 @@ struct EntryListView: View {
         .init(title: "Gemüsepfanne", date: Date(), calories: 300, picture: "gemüsepfanne")]
     
     var body: some View {
-        List{
-            Section("Heute") {
-                ForEach(entries) { entry in
-                    Button(action: {
-                        details = true
-                        selection = entry
-                    })
-                    {MealListItemView(meal: entry)}
-                        .buttonStyle(PlainButtonStyle())
-// Swipe - Entfernen
-                .swipeActions{
-                    Button(role: .destructive, action: {entries.removeAll(where: {$0.id == entry.id})}, label: {Text("Entfernen")})
-                        }
+        NavigationStack{
+            List{
+                Section("Heute") {
+                    ForEach(entries) { entry in
+                        Button(action: {
+                            details = true
+                            selection = entry
+                        })
+                        {MealListItemView(meal: entry)}
+                            .buttonStyle(PlainButtonStyle())
+                        // Swipe - Entfernen
+                            .swipeActions{
+                                Button(role: .destructive, action: {entries.removeAll(where: {$0.id == entry.id})}, label: {Text("Entfernen")})
+                            }
+                    }
+                }
+                // Button - Hinzufügen
+                Button(action: {addSheet = true}) {
+                    Label("Hinzufügen", systemImage: "text.badge.plus")}
+                
+                // Add - Sheet
+                .sheet(isPresented: $addSheet) {
+                    AddSheetView(entries: $entries, addSheet: $addSheet)
+                }
+                
+                // Button - Alle Entfernen
+                Button(action: { alert = true }) {
+                    Label("Alle Einträge Entfernen", systemImage: "trash.fill")
+                }
+                .buttonStyle(PlainButtonStyle())
+                .foregroundColor(.red)
+                // Alert - Alle Entfernen
+                .alert("Alle Einträge Entfernen", isPresented: $alert) {
+                    Button("Abbrechen", role: .cancel) {}
+                    Button("Entfernen", role: .destructive)
+                    {entries.removeAll()}
+                } message: {
+                    Text("Sind Sie sich sicher?")
                 }
             }
-// Button - Hinzufügen
-            Button(action: {addSheet = true}) {
-                    Label("Hinzufügen", systemImage: "text.badge.plus")}
-            
-// Add - Sheet
-            .sheet(isPresented: $addSheet) {
-                AddSheetView(entries: $entries, addSheet: $addSheet)
+            .navigationTitle("Einträge")
+            .sheet(item: $selection) { entry in
+                DetailSheetView(entry: entry)
+                    .presentationDetents([.fraction(0.7), .large])
             }
-// Button - Alle Entfernen
-            Button(action: { alert = true }) {
-                            Label("Alle Einträge Entfernen", systemImage: "trash.fill")
-                        }
-            .buttonStyle(PlainButtonStyle())
-            .foregroundColor(.red)
-// Alert - Alle Entfernen
-            .alert("Alle Einträge Entfernen", isPresented: $alert) {
-                Button("Abbrechen", role: .cancel) {}
-                Button("Entfernen", role: .destructive)
-                {entries.removeAll()}
-            } message: {
-                Text("Sind Sie sich sicher?")
-            }
-        }
-        .sheet(item: $selection) { entry in
-            DetailSheetView(entry: entry)
         }
     }
 }
 #Preview {
     EntryListView()
 }
-
-
-
 /*
  .foregroundColor(.white)
  .padding(.horizontal, 10)

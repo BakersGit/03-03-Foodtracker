@@ -21,8 +21,6 @@ struct AddSheetView: View {
             Section("Datum") {
                 DatePicker("Datum", selection: $selectedDate, displayedComponents: .date)
                     .datePickerStyle(WheelDatePickerStyle())
-                    .accentColor(.blue)
-
             }
                 Section("Mahlzeit") {
 

@@ -63,11 +63,14 @@ struct DashboardView: View {
                         .frame(width: 20, height: 20)
                         .foregroundColor(.yellow)
                 }
+                
             }
-        
+            .background(.gray)
+
                 .padding(10)
                 .shadow(radius: 5)
             }
+    
         }
         
     

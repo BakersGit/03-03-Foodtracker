@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct AddSheetView: View {
-    
+    @State private var selectedDate = Date()
     @State private var calroriesInput = ""
     @State private var nameInput = ""
     @Binding var entries: [Entry]
@@ -18,14 +18,21 @@ struct AddSheetView: View {
         
         
         Form {
-            Section("Eintrag") {
-                TextField("Name", text: $nameInput)
-                TextField("Kalorien", text: $calroriesInput)
+            Section("Datum") {
+                DatePicker("Datum", selection: $selectedDate, displayedComponents: .date)
+                    .datePickerStyle(WheelDatePickerStyle())
+                    .accentColor(.blue)
 
             }
-            Section{
+                Section("Mahlzeit") {
+
+                TextField("Name", text: $nameInput)
+                TextField("Kalorien", text: $calroriesInput)
+                
+            }
+            Section("Aktion") {
                 Button("Hinzufügen"){
-                    entries.append(Entry(title: nameInput, date: Date(), calories: Int(calroriesInput) ?? 0, picture: ""))
+                    entries.append(Entry(title: nameInput, date: selectedDate, calories: Int(calroriesInput) ?? 0, picture: "foodPlaceholder"))
                     calroriesInput = ""
                     nameInput = ""
                     addSheet = false

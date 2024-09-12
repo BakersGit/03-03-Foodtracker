@@ -55,6 +55,7 @@ struct DetailSheetView: View {
             }
             .padding()
         }
+        .scrollContentBackground(.hidden).background(Image("back2").resizable().scaledToFill().ignoresSafeArea())
     }
     
 }

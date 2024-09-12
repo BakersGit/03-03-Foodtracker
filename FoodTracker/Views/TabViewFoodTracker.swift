@@ -8,20 +8,22 @@
 import SwiftUI
 
 struct TabViewFoodTracker: View {
+    //   init(){
+    //       UITabBar.appearance().backgroundColor = UIColor.red
     var body: some View {
+        
         TabView {
-            
             EntryListView()
                 .tabItem {
                     Label("Einträge", systemImage: "list.bullet")
                 }
-                  DashboardView()
-                      .tabItem {
-                          Label("Dashboard", systemImage: "chart.pie")
+            DashboardView()
+                .tabItem {
+                    Label("Dashboard", systemImage: "chart.pie")
                 }
-             }
         }
     }
+}
 #Preview {
     TabViewFoodTracker()
 }

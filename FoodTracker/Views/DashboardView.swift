@@ -6,16 +6,17 @@ struct DashboardView: View {
     @State private var mealsTotal: Int = 5
     
     var body: some View {
-
+        ZStack(alignment: .center){
+            Image("back2")
+                .resizable()
+                .scaledToFill()
+                .ignoresSafeArea(.container, edges: .top)
             VStack(spacing: 20) {
-                Text("Dashoboard")
-                    .font(.title2)
+                
+                Text("Dashboard")
+                    .font(.title)
                     .fontWeight(.semibold)
-                Image("foodPlaceholder")
-                    . resizable()
-                    .frame(width: 360,height: 220)
-                    .cornerRadius(20)
-
+                    .foregroundColor(.black)
                 HStack {
                     VStack(alignment: .leading, spacing: 5) {
                         Text("Mahlzeiten Gesamt")
@@ -31,8 +32,10 @@ struct DashboardView: View {
                         .frame(width: 35, height: 35)
                         .foregroundColor(.blue)
                 }
-                .padding()
-                .background(Color(.systemGray6))
+                .frame(maxWidth: 200)
+                .padding(.horizontal, 50)
+                .padding(.vertical, 15)
+                .background(Color(.systemGray5))
                 .cornerRadius(30)
                 .shadow(radius: 10)
                 HStack {
@@ -48,16 +51,19 @@ struct DashboardView: View {
                     Image(systemName: "flame.circle")
                         .resizable()
                         .frame(width: 35, height: 35)
-                        .foregroundColor(.blue)
+                        .foregroundColor(.red)
                 }
-                .padding()
-                .background(Color(.systemGray6))
+                .frame(maxWidth: 200)
+                .padding(.horizontal, 50)
+                .padding(.vertical, 15)                .background(Color(.systemGray5))
                 .cornerRadius(30)
                 .shadow(radius: 10)
                 
                 Text("Durchschnitt pro Mahlzeit")
                     .font(.title3)
                     .fontWeight(.bold)
+                    .foregroundColor(.black)
+                
                     .padding()
                 HStack{
                     Text("\(caloriesTotal/mealsTotal) kcal")
@@ -66,21 +72,20 @@ struct DashboardView: View {
                     Image(systemName: "bolt")
                         .resizable()
                         .frame(width: 20, height: 20)
-                        .foregroundColor(.yellow)
+                        .foregroundColor(.orange)
                 }
+                .padding(.horizontal, 50)
+                .padding(.vertical, 15)                .background(Color(.systemGray5))
+                .cornerRadius(30)
+                .shadow(radius: 10)
+                Spacer()
                 
             }
-            .background(.gray)
-            .cornerRadius(30)
-
-                .padding(10)
-                .shadow(radius: 5)
-            }
-    
+            .padding()
+            
         }
-        
-    
-
+    }
+}
 #Preview {
     DashboardView()
 }

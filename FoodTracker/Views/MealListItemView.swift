@@ -12,23 +12,29 @@ struct MealListItemView: View {
     let meal: Entry
     
     var body: some View {
-        HStack{
-            VStack(alignment: .leading){
-                Text(meal.title)
+            HStack{
+                VStack(alignment: .leading){
+                    Text(meal.title)
+                        .font(.subheadline)
+                        .fontWeight(.semibold)
+                    Text(meal.date, style: .date)
+                        .font(.caption2)
+                }
+                Spacer()
+                Text("\(meal.calories) cal")
                     .font(.subheadline)
-                    .fontWeight(.semibold)
-                Text(meal.date, style: .date)
-                    .font(.caption2)
+                    .foregroundColor(meal.calories >= 500 ? .red : .black)
             }
-            Spacer()
-            Text("\(meal.calories) cal")
-                .font(.subheadline)
-                .foregroundColor(meal.calories >= 500 ? .red : .black)
-        }
-        .padding(.horizontal, 10)
-        .padding(.vertical,3)
-        .cornerRadius(7)
-        .shadow(radius: 10)
+            .background(
+                Image("back3")
+                    .resizable()
+                    .scaledToFill()
+                    .ignoresSafeArea())
+            .padding(.horizontal, 10)
+            .padding(.vertical,3)
+            .cornerRadius(7)
+            .shadow(radius: 10)
+        
     }
 }
 

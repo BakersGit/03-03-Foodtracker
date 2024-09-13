@@ -21,9 +21,11 @@ struct EntryListView: View {
                     Image("foodPlaceholder")
                         .resizable()
                         .scaledToFill()
-                        .frame(width: 330,height: 170)
+                        .frame(width: 320,height: 170)
                         .cornerRadius(15)
                         .overlay(RoundedRectangle(cornerRadius: 15).stroke(Color.white, lineWidth: 7))
+                        .padding(.top,10)
+
                     List{
                         Section("Heute") {
                             ForEach(entries) { entry in
@@ -36,9 +38,10 @@ struct EntryListView: View {
                                 }
                             }
                         }
-                        .padding(.top)
+                        .padding(.top,5)
                     }
                     .cornerRadius(10)
+                    .padding(.top,20)
                     VStack{
                         // Button - Hinzufügen
                         HStack{
@@ -51,7 +54,7 @@ struct EntryListView: View {
                         }
                         .foregroundColor(.blue)
                         .frame(width: 230, height: 35)
-                        .background(.white)
+                        .background(Color.white.opacity(0.8))
                         .cornerRadius(10)
                         .padding(.top)
                         // Button - Alle Entfernen
@@ -62,7 +65,7 @@ struct EntryListView: View {
                         }
                         .foregroundColor(.red)
                         .frame(width: 230, height: 35)
-                        .background(.white)
+                        .background(Color.white.opacity(0.8))
                         .cornerRadius(10)
                         .padding()
                         // Alert - Alle Entfernen
@@ -80,7 +83,7 @@ struct EntryListView: View {
                     DetailSheetView(entry: entry)
                         .presentationDetents([.fraction(0.7), .large])
                 }
-                .background(Image("back1").resizable().scaledToFill().ignoresSafeArea(edges: [.top, .leading, .trailing]))
+                .background(Image("back2").resizable().scaledToFill().ignoresSafeArea(edges: [.top, .leading, .trailing]))
             .scrollContentBackground(.hidden)
             .frame(maxWidth: 360)
         }

@@ -28,7 +28,7 @@ struct DetailSheetView: View {
                 }
                 Image("\(entry.picture)")
                     .resizable()
-                    .frame(width: 320, height: 350)
+                    .frame(width: 250, height: 240)
                     .cornerRadius(45)
                 HStack {
                     Text("Zutatenliste - ")
@@ -44,13 +44,13 @@ struct DetailSheetView: View {
                 
                 Image("zutaten")
                     .resizable()
-                    .frame(width: 320, height: 350)
+                    .frame(width: 250, height: 240)
                     .cornerRadius(45)
                 Text("Zutatenliste - ")
                 Image(systemName: "arrowshape.down")
                 Image("zutaten")
                     .resizable()
-                    .frame(width: 320, height: 350)
+                    .frame(width: 250, height: 240)
                     .cornerRadius(45)
             }
             .padding()

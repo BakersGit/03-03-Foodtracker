@@ -7,7 +7,7 @@ struct DashboardView: View {
     
     var body: some View {
         ZStack(alignment: .center){
-            Image("back2")
+            Image("back4")
                 .resizable()
                 .scaledToFill()
                 .ignoresSafeArea(.container, edges: .top)
